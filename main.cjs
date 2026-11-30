@@ -52,7 +52,7 @@ async function runSmoke(){
  }
  await evalJS("settings.theme='thermal';settings.last='layout';persist();show('settings')");
  await until(()=>evalJS("document.querySelectorAll('.form-object').length===34"),'specimen register');
- assert(await evalJS("(()=>{const old=settings.theme;document.querySelectorAll('.form-object')[1].click();return settings.theme===old&&document.querySelector('.form-apply').textContent.includes('apply')})()"),'preview first');
+ assert(await evalJS("(()=>{const old=settings.theme;document.querySelector('.form-object[aria-label=\"Preview Console\"]').click();return settings.theme===old&&document.querySelector('.form-name').textContent==='Console'&&document.querySelector('.form-apply').textContent.includes('apply')})()"),'preview first');
  assert(await evalJS("(()=>{document.querySelector('.form-apply').click();return settings.theme==='terminal'})()"),'apply separate');
  console.log('PASS: actual Electron WAV playback and controls across original and new forms; specimen register preview/apply');app.exit(0);
 }
