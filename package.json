@@ -1,13 +1,14 @@
 {
   "name": "veilsoft",
   "productName": "Veilsoft",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A private, tender local listening archive",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --publish never",
-    "check": "node --check main.cjs && node --check preload.cjs && node --check app/desktop.js && node --check app/app.js"
+    "check": "node --check main.cjs && node --check preload.cjs && node --check app/desktop.js && node --check app/app.js",
+    "test:playback": "electron . --smoke-test"
   },
   "devDependencies": {
     "electron": "^35.0.0",

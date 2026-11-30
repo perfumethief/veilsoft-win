@@ -29,7 +29,7 @@ const themeSpecs={
 "soft-suspensio":{"name":"Suspensio","art":41,"plate":"HYPERSOFT / 19","title":"glowlink","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6369 N / 139.8804 E"},
 "soft-hyal":{"name":"Hyal / Hypersoft","art":42,"plate":"HYPERSOFT / 20","title":"iso","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"37.5796 N / 126.9770 E"},
 
- vailed:{name:'Vailed',art:1,plate:'VAILED / 00',title:'optical',artist:'typewriter',heading:'optical',mapping:'index',dark:false,ink:'#171516',paper:'#f5e8e2',mappingInk:'#4358a9'},
+ vailed:{name:'Veiled',art:1,plate:'VAILED / 00',title:'optical',artist:'typewriter',heading:'optical',mapping:'index',dark:false,ink:'#171516',paper:'#f5e8e2',mappingInk:'#4358a9'},
  signal:{name:'Signal Dissolves',art:25,plate:'SIGNAL / 25',title:'signalnarrow',artist:'glowplug',heading:'optical',mapping:'index',dark:false,ink:'#2345a2',paper:'#e8eef0',mappingInk:'#3159aa'},
  thermal:{name:'HYAL',art:8,plate:'HYAL / 01',title:'iso',artist:'field',heading:'faded',mapping:'index',dark:false,ink:'#26372d',paper:'#f4f2e0'},
  terminal:{name:'Console',art:10,plate:'CONSOLE / 02',title:'faded',artist:'dry',heading:'faded',mapping:'index',dark:true,ink:'#ddf5e7',paper:'#071e1b'},
@@ -308,7 +308,7 @@ function refresh(){
  if(!seeking){if($('seek').parentElement?.style)$('seek').parentElement.style.setProperty('--folio-pct',Math.min(100,100*(state.position||0)/Math.max(1,state.duration||1))+'%');$('seek').max=Math.max(1,state.duration||1);$('seek').value=state.position||0;$('seek').style.setProperty('--pct',Math.min(100,100*(state.position||0)/Math.max(1,state.duration||1))+'%');$('elapsed').textContent=secs(state.position);$('total').textContent=secs(state.duration)}
  $('repeatNotch').classList.toggle('active',!!state.repeat);$('repeat').classList.toggle('on',!!state.repeat);$('repeat').setAttribute('aria-pressed',!!state.repeat);$('shuffle').classList.toggle('on',!!state.shuffle);$('shuffle').setAttribute('aria-pressed',!!state.shuffle);
  $('modeRepeatState').textContent=state.repeat?'ON':'OFF';$('modeShuffleState').textContent=state.shuffle?'ON':'OFF';$('folioOrdinal').textContent=String(Math.max(0,tracks.findIndex(q=>q.id===state.id))+1).padStart(2,'0');
- $('discord').textContent=telegram.title?'TELEGRAM / LIVE':'DISCORD / OFF';$('discord').classList.toggle('detected',!!telegram.title);
+ $('discord').textContent=telegram.title?'TELEGRAM / LIVE':'DISCORD / SHARING';$('discord').classList.toggle('detected',!!telegram.title);
  if($('volume')&&document.activeElement!==$('volume')){$('volume').value=Math.round((state.volume??1)*100);$('volumeLabel').textContent=$('volume').value+'%';updateRangeGlow($('volume'))}
 
  if(state.error&&state.error!==refresh.lastError){toast(state.error)}refresh.lastError=state.error||'';
