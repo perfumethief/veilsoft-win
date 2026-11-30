@@ -6,7 +6,7 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
+    "dist": "electron-builder --win nsis --publish never",
     "check": "node --check main.cjs && node --check preload.cjs && node --check app/desktop.js && node --check app/app.js"
   },
   "devDependencies": {
@@ -32,6 +32,7 @@
     "directories": {
       "output": "dist"
     },
-    "artifactName": "Veilsoft-${version}-Setup.${ext}"
+    "artifactName": "Veilsoft-${version}-Setup.${ext}",
+    "publish": null
   }
 }
