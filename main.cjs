@@ -48,7 +48,7 @@ async function runSmoke(){
  await click('play');await until(async()=>!(await state()).playing,'pause');
  for(const theme of ['instrument','vailed','signal','soft-plug']){
   await evalJS("settings.theme="+JSON.stringify(theme)+";persist();show('player')");
-  await new Promise(r=>setTimeout(r,300));console.log('Testing '+theme);await click('play');await until(async()=>(await state()).playing,'play '+theme);await click('play');await until(async()=>!(await state()).playing,'pause '+theme)
+  await new Promise(r=>setTimeout(r,300));console.log('Testing '+theme);await click('play');await until(async()=>(await state()).playing,'play '+theme);await click('play');await until(async()=>!(await state()).playing,'pause '+theme);await click('repeat');await until(async()=>(await state()).repeat,'repeat '+theme);await click('repeat');await until(async()=>!(await state()).repeat,'repeat off '+theme)
  }
  await evalJS("settings.theme='thermal';settings.last='layout';persist();show('settings')");
  await until(()=>evalJS("document.querySelectorAll('.form-object').length===34"),'specimen register');

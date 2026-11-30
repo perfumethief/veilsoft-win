@@ -1378,3 +1378,10 @@ html.desktop-app header{-webkit-app-region:drag;position:relative;z-index:5}html
 #player .transport > button,#player input[type=range],#player #repeat,#player #shuffle{pointer-events:auto!important;touch-action:manipulation;position:relative}
 #player .transport > button > *{pointer-events:none}
 #player :is(#formArt,#formTray,#formPlate,#filmProjection,.register){pointer-events:none}
+
+/* The soft form's bottom repeat rail must not inherit the legacy negative top.
+   A top AND bottom inset created an invisible full-height hitbox over transport. */
+#shell[data-theme^=soft-] .repeat-notch{top:auto!important;bottom:1%;height:26px;min-height:26px;pointer-events:none!important}
+#shell #player .repeat-notch #repeat{pointer-events:auto!important}
+#shell[data-theme^=soft-] .transport{z-index:5!important}
+#shell[data-theme^=soft-] .transport>button{pointer-events:auto!important;touch-action:manipulation}
