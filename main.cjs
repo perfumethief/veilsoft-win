@@ -35,7 +35,7 @@ async function runSmoke(){
  const evalJS=s=>win.webContents.executeJavaScript(s,true);
  await until(()=>evalJS('Boolean(window.Native && document.getElementById("play")?.onclick && document.getElementById("nav").children.length===4)'),'app initialized');
  // Verify Chromium hit-testing before dispatching the actual control click handler.
- const click=async id=>{const target=await evalJS('(()=>{const e=document.getElementById('+JSON.stringify(id)+');const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,hit:document.elementFromPoint(x,y)?.closest("button,input")?.id}})()');assert.equal(target.hit,id,'hit testing '+id);await evalJS('document.getElementById('+JSON.stringify(id)+').click()')};
+ const click=async id=>{const target=await evalJS('(()=>{const e=document.getElementById('+JSON.stringify(id)+');const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return {theme:document.getElementById("shell").dataset.theme,view:[innerWidth,innerHeight],rect:[r.x,r.y,r.width,r.height],x,y,hit:document.elementFromPoint(x,y)?.closest("button,input")?.id,stack:document.elementsFromPoint(x,y).slice(0,8).map(el=>({id:el.id,tag:el.tagName,cls:String(el.className),pe:getComputedStyle(el).pointerEvents,z:getComputedStyle(el).zIndex})),buttonStyle:{pe:getComputedStyle(e).pointerEvents,display:getComputedStyle(e).display,visibility:getComputedStyle(e).visibility}}})()');assert.equal(target.hit,id,'hit testing '+id+' '+JSON.stringify(target));await evalJS('document.getElementById('+JSON.stringify(id)+').click()')};
  const state=()=>evalJS('JSON.parse(Native.state())');await new Promise(r=>setTimeout(r,500));
  await click('play');await until(async()=>{const s=await state();return s.playing&&s.title==='First'&&s.position>100},'play First');
  await click('play');await until(async()=>!(await state()).playing,'pause');
@@ -48,7 +48,7 @@ async function runSmoke(){
  await click('play');await until(async()=>!(await state()).playing,'pause');
  for(const theme of ['instrument','vailed','signal','soft-plug']){
   await evalJS("settings.theme="+JSON.stringify(theme)+";persist();show('player')");
-  await new Promise(r=>setTimeout(r,300));await click('play');await until(async()=>(await state()).playing,'play '+theme);await click('play');await until(async()=>!(await state()).playing,'pause '+theme)
+  await new Promise(r=>setTimeout(r,300));console.log('Testing '+theme);await click('play');await until(async()=>(await state()).playing,'play '+theme);await click('play');await until(async()=>!(await state()).playing,'pause '+theme)
  }
  await evalJS("settings.theme='thermal';settings.last='layout';persist();show('settings')");
  await until(()=>evalJS("document.querySelectorAll('.form-object').length===34"),'specimen register');

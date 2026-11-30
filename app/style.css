@@ -1372,3 +1372,9 @@ html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-ad
 .mi-hyal .mi-signal{top:63%;width:49%;left:8%}
 .mi-hyal .mi-map-field .mi-sample:nth-of-type(1){left:72%;top:53%}
 html.desktop-app header{-webkit-app-region:drag;position:relative;z-index:5}html.desktop-app :is(button,input,select,textarea,dialog){-webkit-app-region:no-drag}html.desktop-app .header-right{-webkit-app-region:no-drag}
+
+/* Interactive controls must never inherit the decorative stage's hit-test suppression. */
+#player .transport{pointer-events:auto!important;z-index:25}
+#player .transport > button,#player input[type=range],#player #repeat,#player #shuffle{pointer-events:auto!important;touch-action:manipulation;position:relative}
+#player .transport > button > *{pointer-events:none}
+#player :is(#formArt,#formTray,#formPlate,#filmProjection,.register){pointer-events:none}
