@@ -1056,3 +1056,19 @@ h1,h2,.preview-heading,.song-kicker,.eyebrow{color:var(--heading-color,var(--ink
 
 @media(orientation:landscape) and (max-height:770px){#shell[data-theme^=soft-] #formArt{left:48%!important;right:4%!important;top:3%!important;height:90%!important;width:auto!important;aspect-ratio:auto!important;transform:none!important}#shell[data-theme^=soft-] #formTray{display:none!important}#shell[data-theme^=soft-] .song{left:4%!important;right:54%!important;top:16%!important;transform:none!important;text-align:left!important}#shell[data-theme^=soft-] .title{font-size:clamp(23px,5vw,50px)!important}#shell[data-theme^=soft-] .seek{left:4%!important;right:54%!important;top:57%!important;transform:none!important}#shell[data-theme^=soft-] .transport{left:4%!important;right:54%!important;top:69%!important;flex-direction:row!important;transform:none!important}#shell[data-theme^=soft-] .repeat-notch{left:4%;right:54%;bottom:1%}#shell[data-theme^=soft-] #formPlate{right:7%;top:4%}}
 @media(max-width:360px){#shell[data-theme^=soft-] .transport button{width:45px}#shell[data-theme^=soft-] .transport #play{width:60px}}
+
+/* Final Vailed positioning, proportioned to the original frameless reference. */
+@media(orientation:portrait){
+ #shell[data-theme=vailed] #player{padding-bottom:29px}
+ #shell[data-theme=vailed] .player-deck{gap:clamp(16px,4.7vh,53px)}
+ #shell[data-theme=vailed] .playdeck{gap:clamp(18px,6.2vh,66px)}
+ #shell[data-theme=vailed] .transport svg{width:45px;height:45px}
+ #shell[data-theme=vailed] header{padding-top:max(23px,env(safe-area-inset-top));padding-bottom:10px}
+ #shell[data-theme=vailed] .wordmark{font-size:clamp(27px,6.1vw,38px)}
+ #shell[data-theme=vailed] #more{width:50px;height:50px;color:var(--ink);border:2px solid #fff8}
+ #shell[data-theme=vailed] .discord{font:clamp(10px,2.3vw,14px) VailedTypewriter;letter-spacing:.05em}
+ #shell[data-theme=vailed] .transport{width:85%;margin:auto}
+}
+#shell[data-theme=vailed] #wash{background:linear-gradient(180deg,#fff6 0%,#fff2 55%,#fff6 100%)}
+#shell[data-theme=signal] .transport button{filter:hue-rotate(-42deg) saturate(1.25) drop-shadow(0 0 10px #9cffad)}
+#shell[data-theme=signal] .transport button:hover{filter:hue-rotate(-42deg) saturate(1.4) drop-shadow(0 0 16px #b5ffb3)}
