@@ -1,7 +1,7 @@
 {
   "name": "veilsoft",
-  "productName": "Veilsoft",
-  "version": "1.0.1",
+  "productName": "Veilradio",
+  "version": "1.0.2",
   "description": "A private, tender local listening archive",
   "main": "main.cjs",
   "scripts": {
@@ -33,7 +33,7 @@
     "directories": {
       "output": "dist"
     },
-    "artifactName": "Veilsoft-${version}-Setup.${ext}",
+    "artifactName": "Veilradio-${version}-Setup.${ext}",
     "publish": null
   }
 }
