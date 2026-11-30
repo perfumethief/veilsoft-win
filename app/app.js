@@ -291,7 +291,7 @@ function current(){return tracks.find(t=>t.id===state.id)||{title:state.title||'
 function musicLink(artistOnly=false){let t=current();if(!state.id)return;let query=encodeURIComponent((artistOnly?[t.artist]:[t.artist,t.title]).filter(Boolean).join(' '));if(!query)return;const youtube=settings.linkProvider==='youtube';native('copy',youtube?'https://www.youtube.com/results?search_query='+query:'https://open.spotify.com/search/'+query);toast((youtube?'YouTube':'Spotify')+' search link copied')}
 function spotify(){musicLink()}
 function playList(list,id){if(!state.ready){toast('Playback starting. Try again.');return}const ix=list.findIndex(t=>t.id===id);if(ix<0)return;native('queue',JSON.stringify(list.map(t=>t.id)),ix);show('player')}
-function togglePlay(){if(state.id)native('toggle');else if(tracks.length)playList(tracks,tracks[0].id);else show('playlists')}
+function togglePlay(){const fresh=parse(native('state'),{}),lib=parse(native('library'),[]);if(!fresh.ready){toast('Playback is connecting. Try again shortly.');return}if(fresh.id||lib.length){native('toggle');refresh()}else show('playlists')}
 const PLAY='<svg class="original-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 12 7-12 7Z"/></svg><svg class="precise-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 20 12 7 20.5z"/></svg>', PAUSE='<svg class="original-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg><svg class="precise-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function refresh(){
  if(syncCustomFonts()){applyTypography();if(tab==='settings'&&settings.last==='type'&&!$('dialog').open)renderSettingsKeepPosition()}
