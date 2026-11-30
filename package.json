@@ -1,0 +1,37 @@
+{
+  "name": "veilsoft",
+  "productName": "Veilsoft",
+  "version": "1.0.0",
+  "description": "A private, tender local listening archive",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check app/desktop.js && node --check app/app.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "music-metadata": "^10.0.0"
+  },
+  "build": {
+    "appId": "com.veilsoft.player",
+    "files": [
+      "**/*",
+      "!font-source/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "Veilsoft-${version}-Setup.${ext}"
+  }
+}
