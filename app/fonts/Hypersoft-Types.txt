@@ -1,0 +1,25 @@
+HYPERSOFT — TYPE COLLECTION
+
+Glowplug Italic — fine, widely tracked italic inspired by the luminous green plug artwork.
+Glowplug Link Italic — identical design with an embedded underline. Use #2448B8 or #004CFF.
+Hyper Regular — browser hyperlink serif, embedded underline. Use #0645AD or #004CFF.
+Signal Narrow Regular — elongated narrow serif from "signal dissolves". Try #1034B5.
+Delicate Fracture Italic — stretched high-contrast red italic. Try #FF111B.
+
+All five are installable OpenType CFF fonts with spacing included. The suggested ink
+colours, faded opacity and arched baselines are styling choices, not built into a monochrome
+font. The letterforms approximate the lettering generated for the artworks; they are not
+the exact fonts of the generated images. Supplementary outlines adapted from Latin Modern,
+with modified metrics and proportions; see GUST-FONT-LICENSE.TXT.
+
+NEW COLLAGE TYPE GUIDE (visual matches)
+the day was a little far — Glowplug Link Italic
+only this much of a season — Hyper Regular
+the other side of being alright — Delicate Fracture Italic
+a thing that is not yet yesterday — Glowplug Link Italic
+in the meantime of nothing — Hyper Regular
+somewhere the temperature was kind — Glowplug Link Italic
+the time of becoming less — Delicate Fracture Italic
+it was not a finished morning — Hyper Regular
+there was such a place before — Glowplug Link Italic
+the small thing of remaining — Delicate Fracture Italic

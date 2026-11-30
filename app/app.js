@@ -8,8 +8,29 @@ let settings=Object.assign({theme:'vailed',art:1,viewLock:'auto',skinBrowser:'re
 let customArts=[],previousArtList='',playlists=read('playlists',[]),tracks=[],state={},telegram={},folders=[],tab='player',sub='all',detail=null,query='',lastTrack='',previousLibrary='',previousFolders='',previousScan=false,seeking=false,toastTimer,previousPrimaryStatus="",barcodeTimer;
 let syncRun=null, syncHideTimer;
 const themeSpecs={
+"soft-optical":{"name":"Optical register","art":26,"plate":"HYPERSOFT / 01","title":"signalnarrow","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6812 N / 139.7671 E"},
+"soft-plug":{"name":"Glowplug","art":27,"plate":"HYPERSOFT / 02","title":"glowlink","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#45662b","paper":"#f2f6dc","mappingInk":"#3159aa","coords":"35.7042 N / 139.5577 E"},
+"soft-vitrine":{"name":"Vitrine / Hypersoft","art":28,"plate":"HYPERSOFT / 03","title":"glowplug","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"37.5665 N / 126.9780 E"},
+"soft-fervor":{"name":"Fervor / Hypersoft","art":29,"plate":"HYPERSOFT / 04","title":"delicate","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#ec222b","paper":"#f4eeec","mappingInk":"#3159aa","coords":"35.6586 N / 139.7454 E"},
+"soft-folio":{"name":"Folded field","art":30,"plate":"HYPERSOFT / 05","title":"hyper","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"51.2194 N / 4.4025 E"},
+"soft-capillary":{"name":"Capillary","art":31,"plate":"HYPERSOFT / 06","title":"glowplug","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#ec222b","paper":"#f4eeec","mappingInk":"#3159aa","coords":"37.5419 N / 126.9837 E"},
+"soft-unsealed":{"name":"Unsealed","art":32,"plate":"HYPERSOFT / 07","title":"signalnarrow","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"34.6937 N / 135.5023 E"},
+"soft-pellucida":{"name":"Pellucida","art":26,"plate":"HYPERSOFT / 08","title":"delicate","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6618 N / 139.7041 E"},
+"soft-transmission":{"name":"Transmission","art":33,"plate":"HYPERSOFT / 09","title":"delicate","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#ec222b","paper":"#f4eeec","mappingInk":"#3159aa","coords":"64.1466 N / 21.9426 W"},
+"soft-lacuna":{"name":"Lacuna / Hypersoft","art":30,"plate":"HYPERSOFT / 10","title":"hyper","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6895 N / 139.6917 E"},
+"soft-hermetic":{"name":"Hermetic","art":34,"plate":"HYPERSOFT / 11","title":"glowlink","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"37.5426 N / 126.9821 E"},
+"soft-iso":{"name":"ISO / 012","art":35,"plate":"HYPERSOFT / 12","title":"iso","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.9962 N / 139.7031 E"},
+"soft-tide":{"name":"Tide index","art":33,"plate":"HYPERSOFT / 13","title":"glowplug","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"34.7014 N / 135.4949 E"},
+"soft-interval":{"name":"Interstice","art":36,"plate":"HYPERSOFT / 14","title":"delicate","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#ec222b","paper":"#f4eeec","mappingInk":"#3159aa","coords":"37.5512 N / 126.9882 E"},
+"soft-mineral":{"name":"Mineral","art":37,"plate":"HYPERSOFT / 15","title":"glowlink","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#45662b","paper":"#f2f6dc","mappingInk":"#3159aa","coords":"37.5412 N / 126.9849 E"},
+"soft-living":{"name":"Living matter","art":38,"plate":"HYPERSOFT / 16","title":"hyper","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6812 N / 139.7671 E"},
+"soft-fracture":{"name":"Delicate fracture","art":39,"plate":"HYPERSOFT / 17","title":"delicate","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#ec222b","paper":"#f4eeec","mappingInk":"#3159aa","coords":"35.6624 N / 139.7038 E"},
+"soft-phosphor":{"name":"Phosphor / Hypersoft","art":40,"plate":"HYPERSOFT / 18","title":"glowplug","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#45662b","paper":"#f2f6dc","mappingInk":"#3159aa","coords":"37.5183 N / 127.0473 E"},
+"soft-suspensio":{"name":"Suspensio","art":41,"plate":"HYPERSOFT / 19","title":"glowlink","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"35.6369 N / 139.8804 E"},
+"soft-hyal":{"name":"Hyal / Hypersoft","art":42,"plate":"HYPERSOFT / 20","title":"iso","artist":"typewriter","heading":"optical","mapping":"index","dark":false,"ink":"#2345a2","paper":"#edf2f3","mappingInk":"#3159aa","coords":"37.5796 N / 126.9770 E"},
+
  vailed:{name:'Vailed',art:1,plate:'VAILED / 00',title:'optical',artist:'typewriter',heading:'optical',mapping:'index',dark:false,ink:'#171516',paper:'#f5e8e2',mappingInk:'#4358a9'},
- signal:{name:'Signal Dissolves',art:25,plate:'SIGNAL / 25',title:'optical',artist:'lacuna',heading:'optical',mapping:'index',dark:false,ink:'#2345a2',paper:'#e8eef0',mappingInk:'#3159aa'},
+ signal:{name:'Signal Dissolves',art:25,plate:'SIGNAL / 25',title:'signalnarrow',artist:'glowplug',heading:'optical',mapping:'index',dark:false,ink:'#2345a2',paper:'#e8eef0',mappingInk:'#3159aa'},
  thermal:{name:'HYAL',art:8,plate:'HYAL / 01',title:'iso',artist:'field',heading:'faded',mapping:'index',dark:false,ink:'#26372d',paper:'#f4f2e0'},
  terminal:{name:'Console',art:10,plate:'CONSOLE / 02',title:'faded',artist:'dry',heading:'faded',mapping:'index',dark:true,ink:'#ddf5e7',paper:'#071e1b'},
  tube:{name:'Tube label',art:8,plate:'TUBE LABEL / 03',title:'field',artist:'field',heading:'index',mapping:'index',dark:false,ink:'#18382b',paper:'#f6f3e2'},
@@ -28,6 +49,12 @@ const resolveTheme=id=>validTheme(id)?id:'thermal';
 settings.theme=resolveTheme(settings.theme);
 const themes=Object.fromEntries(Object.entries(themeSpecs).map(([k,v])=>[k,v.name]));
 const typography={
+signalnarrow:{"name":"Signal Narrow","family":"signalnarrow","file":"fonts/SignalNarrow-Regular.otf","desc":"Hypersoft / tracking included"},
+glowlink:{"name":"Glowplug Link","family":"glowlink","file":"fonts/GlowplugLink-Italic.otf","desc":"Hypersoft / tracking included"},
+glowplug:{"name":"Glowplug Italic","family":"glowplug","file":"fonts/Glowplug-Italic.otf","desc":"Hypersoft / tracking included"},
+delicate:{"name":"Delicate Fracture","family":"delicate","file":"fonts/DelicateFracture-Italic.otf","desc":"Hypersoft / tracking included"},
+hyper:{"name":"Hyper","family":"hyper","file":"fonts/Hyper-Regular.otf","desc":"Hypersoft / tracking included"},
+
  typewriter:{name:'Original Typewriter',family:'VailedTypewriter',file:'Typewriter.otf',desc:'Vailed classic lettering'},
  skin:{name:'Skin default',family:null,file:null,desc:'The typeface curated for this visual family'},
  faded:{name:'Faded Veilwriter',family:'Veilwriter',file:'fonts/Veilwriter-Faded.ttf',desc:'Soft, weathered thermal impression'},
@@ -157,7 +184,7 @@ function applyTypography(){
  shell.style.setProperty('--flux-core',fluxInk()||roleColor('text')||'var(--ink)');
  shell.style.setProperty('--flux-halo',fluxPalette[settings.fluxColor]?.halo||'transparent');
 }
-const artworkNames={25:'SIGNAL DISSOLVES',1:'Iridescent veil',2:'Botanical plate',3:'Rose specimen',4:'Silken membrane',5:'Petal study',6:'Green dew',7:'Petal blur',8:'HYAL',9:'ENVELOPPE',10:'MIGRATIO',11:'VITREUM',12:'HERMETIC CLOSURE',13:'ENVELOPPE / LIVING',14:'CLOSURE / BREATHING',16:'TULIPA / CONDENSATION',17:'LEXICON / WOVEN MATTER',19:'VITRINE / ETCHED GLASS',20:'FALLING PETALS',21:'FLIGHT OPERATIONS — LIVE',22:'VITRINE / SOFT LIGHT',23:'FOLIO / LAMINA',24:'FERVOR / EMBER'};
+const artworkNames={26:"OPTICAL REGISTER / HYPERSOFT",27:"GLOWPLUG / HYPERSOFT",28:"VITRINE / HYPERSOFT",29:"FERVOR / HYPERSOFT",30:"FOLDED FIELD / HYPERSOFT",31:"CAPILLARY / HYPERSOFT",32:"UNSEALED / HYPERSOFT",33:"TRANSMISSION / HYPERSOFT",34:"HERMETIC / HYPERSOFT",35:"ISO / 012 / HYPERSOFT",36:"INTERSTICE / HYPERSOFT",37:"MINERAL / HYPERSOFT",38:"LIVING MATTER / HYPERSOFT",39:"DELICATE FRACTURE / HYPERSOFT",40:"PHOSPHOR / HYPERSOFT",41:"SUSPENSIO / HYPERSOFT",42:"HYAL / HYPERSOFT",25:'SIGNAL DISSOLVES',1:'Iridescent veil',2:'Botanical plate',3:'Rose specimen',4:'Silken membrane',5:'Petal study',6:'Green dew',7:'Petal blur',8:'HYAL',9:'ENVELOPPE',10:'MIGRATIO',11:'VITREUM',12:'HERMETIC CLOSURE',13:'ENVELOPPE / LIVING',14:'CLOSURE / BREATHING',16:'TULIPA / CONDENSATION',17:'LEXICON / WOVEN MATTER',19:'VITRINE / ETCHED GLASS',20:'FALLING PETALS',21:'FLIGHT OPERATIONS — LIVE',22:'VITRINE / SOFT LIGHT',23:'FOLIO / LAMINA',24:'FERVOR / EMBER'};
 const motionArt={13:{poster:9,mode:'iris'},14:{poster:12,mode:'film'},16:{poster:16,video:'motion/16.mp4',dark:true},17:{poster:17,video:'motion/17.mp4',dark:true},20:{poster:20,video:'motion/20.mp4'},21:{poster:21,live:true,dark:true},22:{poster:22,video:'motion/22.mp4'}};
 const airportCameras={flight:{name:'Flight operations',stream:'dusfcae'},taxi:{name:'Taxiway',stream:'dus1ba9'},apron:{name:'Apron',stream:'dused0c'},handling:{name:'Aircraft handling',stream:'dus5abb'}};
 const airportCamera=()=>airportCameras[settings.approachCamera]||airportCameras.flight;
@@ -167,13 +194,13 @@ function btn(label,fn,cls=''){const e=node('button',cls,label);e.type='button';e
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function persist(){settings.theme=resolveTheme(settings.theme);normaliseMappingFont();visualPool();save('settings',settings);applySettings()}
 function positionModeRail(){
- const modern=['thermal','vitrine','folio','fervor'].includes(settings.theme),mark=$(['vailed','signal'].includes(settings.theme)?'vailedRepeatMount':modern?'modeRepeatMount':'repeatOriginal'),repeat=$('repeatNotch');
+ const modern=['thermal','vitrine','folio','fervor'].includes(settings.theme),mark=$((['vailed','signal'].includes(settings.theme)||settings.theme.startsWith('soft-'))?'vailedRepeatMount':modern?'modeRepeatMount':'repeatOriginal'),repeat=$('repeatNotch');
  if(mark?.after)mark.after(repeat);if(settings.theme!=='thermal')closeHyalQueue()
 }
 let lastViewLock=null;
 function applySettings(){if(lastViewLock!==settings.viewLock){lastViewLock=settings.viewLock;native('setOrientation',settings.viewLock||'auto')}settings.theme=resolveTheme(settings.theme);positionModeRail();shell.dataset.theme=settings.theme;shell.dataset.hyalFrost=String(!!settings.hyalFrost);$('folioIndex').hidden=settings.theme!=='folio';$('frostToggle').setAttribute('aria-pressed',String(!!settings.hyalFrost));$('frostToggle').textContent=settings.hyalFrost?'FROST / ON':'FROST / OFF';shell.dataset.dark=String(activeTheme().dark);shell.style.setProperty('--map-skin-paper',activeTheme().paper);shell.dataset.float=settings.floatingStyle;shell.dataset.titleType=roleFont('title');
  $('registerPlate').textContent=activeTheme().plate;applyTypography();updateTransmissionLabel();applyArt();renderNav();window.FilmProjection?.sync();scheduleTitleScroll()}
-function artworkList(){return [25,8,9,10,11,12,13,14,16,17,19,20,22,23,24,21,1,2,3,4,5,6,7,...customArts]}
+function artworkList(){return [25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,8,9,10,11,12,13,14,16,17,19,20,22,23,24,21,1,2,3,4,5,6,7,...customArts]}
 function artworkUrl(i){return typeof i==='number'?'art/'+(motionArt[i]?.poster||i)+'.webp':/^(u-[a-z0-9-]+\.webp)$/.test(i)?'/user-art/'+i:'art/8.webp'}
 // Each layout remembers an exclusive visual or an explicitly selected slideshow.
 function visualPool(theme=settings.theme){
@@ -234,8 +261,8 @@ function removeArtworkFromPools(id){
  }
  save('settings',settings);
 }
-function applyArt(){const i=currentArtwork(),url=artworkUrl(i),motion=motionArt[i],cameraButton=$('registerMode');cameraButton.disabled=!motion?.live;cameraButton.setAttribute('aria-haspopup',motion?.live?'dialog':'false');shell.dataset.artTone=motion?.dark?'dark':'skin';$('art').style.backgroundImage='url("'+url+'")';window.Specimen.update(url,{enabled:settings.mapEnabled&&settings.theme!=='vailed',wallpaperMotion:motion?.mode||'',wallpaperVideo:motion?.live?airportStream():motion?.video||'',wallpaperLive:!!motion?.live,liveCamera:motion?.live?airportCamera().name:'',motion:settings.mapMotion,count:settings.mapCount,zoom:settings.mapZoom,opacity:settings.mapOpacity,ink:roleColor('mapping')||(motion?.dark?'#d9eaff':activeTheme().mappingInk||(activeTheme().dark?'#e2fff1':activeTheme().ink)),glow:activeTheme().mappingGlow||'',theme:settings.theme,font:typography[roleFont('mapping')].family})}
-function renderNav(){const names={player:'player',playlists:'playlists',settings:'settings'};$('nav').replaceChildren(...Object.keys(names).map(t=>btn(names[t],()=>show(t),'nav-item'+(t===tab?' active':''))))}
+function applyArt(){const i=currentArtwork(),url=artworkUrl(i),motion=motionArt[i],cameraButton=$('registerMode');cameraButton.disabled=!motion?.live;cameraButton.setAttribute('aria-haspopup',motion?.live?'dialog':'false');shell.dataset.artTone=motion?.dark?'dark':'skin';$('art').style.backgroundImage='url("'+url+'")';$('formArt').style.backgroundImage='url("'+url+'")';$('formPlate').textContent=activeTheme().coords||'';window.Specimen.update(url,{enabled:settings.mapEnabled&&settings.theme!=='vailed',wallpaperMotion:motion?.mode||'',wallpaperVideo:motion?.live?airportStream():motion?.video||'',wallpaperLive:!!motion?.live,liveCamera:motion?.live?airportCamera().name:'',motion:settings.mapMotion,count:settings.mapCount,zoom:settings.mapZoom,opacity:settings.mapOpacity,ink:roleColor('mapping')||(motion?.dark?'#d9eaff':activeTheme().mappingInk||(activeTheme().dark?'#e2fff1':activeTheme().ink)),glow:activeTheme().mappingGlow||'',theme:settings.theme,font:typography[roleFont('mapping')].family})}
+function renderNav(){const names={player:'player',playlists:'playlists',streaming:'streaming',settings:'settings'};$('nav').replaceChildren(...Object.keys(names).map(t=>btn(names[t],()=>show(t),'nav-item'+(t===tab?' active':''))))}
 function show(t){if(!$(t))return;if(t!=='player'&&$('hyalQueue'))closeHyalQueue();tab=t;shell.dataset.tab=t;for(const p of document.querySelectorAll('.page'))p.hidden=p.id!==t;renderNav();if(t==='playlists')renderLibrary();if(t==='settings')renderSettings();if(t==='mapping')renderMapping();window.Specimen.layout();window.FilmProjection?.sync()}
 const secs=ms=>{let s=Math.floor(Math.max(0,ms||0)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 let titleScrollFrame=0;
@@ -264,7 +291,7 @@ function current(){return tracks.find(t=>t.id===state.id)||{title:state.title||'
 function musicLink(artistOnly=false){let t=current();if(!state.id)return;let query=encodeURIComponent((artistOnly?[t.artist]:[t.artist,t.title]).filter(Boolean).join(' '));if(!query)return;const youtube=settings.linkProvider==='youtube';native('copy',youtube?'https://www.youtube.com/results?search_query='+query:'https://open.spotify.com/search/'+query);toast((youtube?'YouTube':'Spotify')+' search link copied')}
 function spotify(){musicLink()}
 function playList(list,id){if(!state.ready){toast('Playback starting. Try again.');return}const ix=list.findIndex(t=>t.id===id);if(ix<0)return;native('queue',JSON.stringify(list.map(t=>t.id)),ix);show('player')}
-function togglePlay(){if(!state.id&&tracks.length)playList(tracks,tracks[0].id);else if(!tracks.length)show('playlists');else native('toggle')}
+function togglePlay(){if(state.id)native('toggle');else if(tracks.length)playList(tracks,tracks[0].id);else show('playlists')}
 const PLAY='<svg class="original-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 12 7-12 7Z"/></svg><svg class="precise-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 20 12 7 20.5z"/></svg>', PAUSE='<svg class="original-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg><svg class="precise-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function refresh(){
  if(syncCustomFonts()){applyTypography();if(tab==='settings'&&settings.last==='type'&&!$('dialog').open)renderSettingsKeepPosition()}
@@ -604,6 +631,7 @@ $('repeat').onclick=()=>native('repeat',!state.repeat);$('shuffle').onclick=()=>
 $('seek').onpointerdown=()=>seeking=true;$('seek').oninput=()=>{if($('seek').parentElement?.style)$('seek').parentElement.style.setProperty('--folio-pct',100*(+$('seek').value)/Math.max(1,+$('seek').max)+'%');$('elapsed').textContent=secs(+$('seek').value);$('seek').style.setProperty('--pct',100*(+$('seek').value)/Math.max(1,+$('seek').max)+'%');seeking=true};$('seek').onchange=()=>{native('seek',+$('seek').value);seeking=false};$('seek').onpointercancel=()=>seeking=false;
 function floatPlayer(){if(bridge){native('floatPlayer',JSON.stringify({art:String(motionArt[currentArtwork()]?.poster||currentArtwork()),theme:settings.theme==='approach'?'instrument':settings.theme==='vitrine'?'petals':settings.theme==='folio'?'terminal':settings.theme==='fervor'?'closure':settings.theme,style:settings.floatingStyle,titleFont:typography[roleFont('title')].file,artistFont:typography[roleFont('artist')].file,headingFont:typography[roleFont('heading')].file,titleColor:(roleFont('title')==='projection'&&fluxInk())||roleColor('title')||'',artistColor:roleColor('artist')||'',headingColor:roleColor('heading')||'',indexColor:roleColor('index')||''}));return}shell.classList.add('compact-mode');$('compact').hidden=false}
 $('registerMode').onclick=()=>{if(! $('registerMode').disabled&&currentArtwork()===21)selectAirportCamera()};$('logo').onclick=()=>show('player');$('more').onclick=floatPlayer;$('expand').onclick=()=>{shell.classList.remove('compact-mode');$('compact').hidden=true;window.Specimen.layout()};
+$('streamConnect').onclick=()=>{const v=$('streamUrl').value.trim();try{const u=new URL(v);if(u.protocol!=='https:')throw Error();native('stream',u.href,$('streamName').value.trim()||u.hostname);show('player')}catch{toast('Enter a valid HTTPS audio URL')}};
 $('discord').onclick=()=>{settings.last='sharing';persist();show('settings')};
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input:not([type=range]),textarea'))e.preventDefault()});
 restorePersonalForms();syncCustomFonts();applySettings();save('settings',settings);show('player');refresh();setInterval(refresh,450);
