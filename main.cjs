@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 protocol.registerSchemesAsPrivileged([{scheme:'veilsoft',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true,codeCache:true}}]);
 let win,db={tracks:[],folders:[],art:[],fonts:[]},file,receipt=0,scanning=false,orientation='auto';
 const smoke=process.argv.includes('--smoke-test');
-if(!smoke)app.setPath('userData',path.join(app.getPath('appData'),'Veilsoft'));
+if(!smoke){const data=path.join(app.getPath('appData'),'Veilsoft');fs.mkdirSync(data,{recursive:true});app.setPath('userData',data)}
 if(smoke){const os=require('node:os');app.setPath('userData',fs.mkdtempSync(path.join(os.tmpdir(),'veilsoft-smoke-')));app.commandLine.appendSwitch('autoplay-policy','no-user-gesture-required');app.commandLine.appendSwitch('mute-audio')}
 const allowed=/\.(mp3|m4a|aac|wav|flac|ogg|opus|wma|aiff|aif|mp4|webm)$/i;
 const assetRoot=()=>path.join(__dirname,'app');
